@@ -11,6 +11,17 @@ import { PROFILE } from '@/constants/profile'
       <span class="site-footer__dot" aria-hidden="true" />
       <span>{{ PROFILE.photoCredit }}</span>
       <span class="site-footer__dot" aria-hidden="true" />
+      <a class="site-footer__credit" href="https://zuntech.nl" lang="en">
+        <img
+          class="site-footer__credit-mark"
+          src="/zuntech-mark.svg"
+          alt=""
+          width="16"
+          height="16"
+        />
+        <span>Made by <span class="site-footer__credit-name">Zuntech</span></span>
+      </a>
+      <span class="site-footer__dot" aria-hidden="true" />
       <a class="site-footer__top" href="#top">Terug naar boven</a>
     </p>
   </footer>
@@ -56,6 +67,40 @@ import { PROFILE } from '@/constants/profile'
 .site-footer__top:hover {
   color: var(--brass-300);
   border-color: var(--brass-300);
+}
+
+.site-footer__credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-footer__credit-mark {
+  width: 1.05em;
+  height: 1.05em;
+  transition: transform 0.25s ease;
+}
+
+.site-footer__credit-name {
+  color: var(--brass-400);
+}
+
+.site-footer__credit:hover .site-footer__credit-mark {
+  transform: translate(2px, -2px) rotate(-8deg);
+}
+
+.site-footer__credit:hover .site-footer__credit-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__credit-mark {
+    transition: none;
+  }
 }
 
 /* on a phone each part on its own line, without the lozenges between */
